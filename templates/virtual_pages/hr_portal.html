@@ -1,0 +1,44 @@
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <div>
+    <div class="h5 mb-0 fw-semibold">HR Portal</div>
+    <div class="text-secondary small">Employee directory, leave requests, and policy acknowledgements.</div>
+  </div>
+  <span class="badge text-bg-light border">Internal • HR</span>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <div class="fw-semibold mb-2">Quick Actions</div>
+        <div class="d-grid gap-2">
+          <button class="btn btn-outline-primary btn-sm" onclick="honeypotAction('HR_LEAVE_REQUEST')">Request Leave</button>
+          <button class="btn btn-outline-primary btn-sm" onclick="honeypotAction('HR_UPDATE_PROFILE')">Update Profile</button>
+          <button class="btn btn-outline-primary btn-sm" onclick="honeypotAction('HR_DOWNLOAD_POLICY')">Download Policy Pack</button>
+        </div>
+        <div class="small text-secondary mt-2">Actions are logged for security review.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <div class="fw-semibold mb-2">Employee Directory</div>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0">
+            <thead>
+              <tr><th>Name</th><th>Department</th><th>Status</th></tr>
+            </thead>
+            <tbody class="small">
+              <tr><td>Gabriella M.</td><td>Payroll</td><td><span class="badge text-bg-success">Active</span></td></tr>
+              <tr><td>Keith N.</td><td>IT Support</td><td><span class="badge text-bg-success">Active</span></td></tr>
+              <tr><td>Susan R.</td><td>Security</td><td><span class="badge text-bg-success">Active</span></td></tr>
+              <tr><td>Trina D.</td><td>Operations</td><td><span class="badge text-bg-warning">On Leave</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

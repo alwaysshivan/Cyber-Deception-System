@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "SentinelDecept Credential Detector (Demo)",
+  "version": "1.0",
+  "description": "Academic demo: sends form credentials to local Flask for analysis.",
+  "permissions": [
+    "activeTab"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ]
+    }
+  ]
+}

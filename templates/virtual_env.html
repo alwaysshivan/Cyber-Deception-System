@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Cyber Deception System | Company Intranet</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <span class="navbar-brand fw-semibold">Cyber Deception System</span>
+    <span class="navbar-text text-white-50">Internal Company Intranet</span>
+  </div>
+</nav>
+
+<div class="container py-4">
+  <div class="alert alert-success shadow-sm">
+    <div class="fw-semibold">Workspace access granted</div>
+    <div class="small">You are now viewing the internal intranet workspace.</div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-3">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <div class="fw-semibold mb-2">Quick Links</div>
+          <div class="d-grid gap-2">
+            <button class="btn btn-outline-primary" onclick="openApp('hr')">HR Portal</button>
+            <button class="btn btn-outline-primary" onclick="openApp('finance')">Finance Dashboard</button>
+            <button class="btn btn-outline-primary" onclick="openApp('it')">IT Tickets</button>
+          </div>
+          <div class="small text-secondary mt-2">Some links may require additional verification.</div>
+        </div>
+      </div>
+
+      <div class="card border-0 shadow-sm mt-3">
+        <div class="card-body">
+          <div class="fw-semibold mb-2">Company Announcements</div>
+          <ul class="small mb-0">
+            <li>Quarterly compliance checks are in progress.</li>
+            <li>New password policy update rolls out next week.</li>
+            <li>Security training reminders will be sent via email.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-9">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between">
+            <div>
+              <div class="h5 mb-0 fw-semibold">Employee Workspace</div>
+              <div class="text-secondary small">Select an internal application from the left panel.</div>
+            </div>
+            <span class="badge text-bg-light border">Intranet</span>
+          </div>
+
+          <hr class="my-3">
+
+          <div id="workspaceContent">
+            <div class="row g-3">
+              <div class="col-md-7">
+                <div class="card border-0 shadow-sm">
+                  <div class="card-body">
+                    <div class="fw-semibold mb-2">Documents</div>
+                    <div class="list-group">
+                      <a href="#" class="list-group-item list-group-item-action" onclick="honeypotAction('OPEN_DOC', {name: 'Payroll_2026_Q1.pdf'})">Payroll_2026_Q1.pdf</a>
+                      <a href="#" class="list-group-item list-group-item-action" onclick="honeypotAction('OPEN_DOC', {name: 'MFA_Rollout_Plan.docx'})">MFA_Rollout_Plan.docx</a>
+                      <a href="#" class="list-group-item list-group-item-action" onclick="honeypotAction('OPEN_DOC', {name: 'Vendor_Contracts.xlsx'})">Vendor_Contracts.xlsx</a>
+                    </div>
+                    <div class="small text-secondary mt-2">Downloads are audited.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-5">
+                <div class="card border-0 shadow-sm">
+                  <div class="card-body">
+                    <div class="fw-semibold mb-2">Quick Status</div>
+                    <div class="small">
+                      <div class="d-flex justify-content-between"><span>Email</span><span class="text-success">Operational</span></div>
+                      <div class="d-flex justify-content-between"><span>VPN</span><span class="text-success">Operational</span></div>
+                      <div class="d-flex justify-content-between"><span>HR Systems</span><span class="text-success">Operational</span></div>
+                      <div class="d-flex justify-content-between"><span>Finance</span><span class="text-warning">Degraded</span></div>
+                    </div>
+                    <hr>
+                    <button class="btn btn-outline-primary btn-sm w-100" onclick="honeypotAction('OPEN_HELPDESK')">Open Help Center</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function honeypotAction(action, meta={}) {
+  fetch("/virtual/action", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({action: action, resource: "virtual_env", meta: Object.assign({url: window.location.href}, meta)})
+  });
+}
+
+async function openApp(app) {
+  // Keep attacker on the same page; load content into the main panel.
+  honeypotAction('OPEN_APP', {app: app});
+  const res = await fetch(`/virtual/page/${app}`);
+  if (res.ok) {
+    const html = await res.text();
+    document.getElementById('workspaceContent').innerHTML = html;
+  }
+}
+</script>
+
+</body>
+</html>

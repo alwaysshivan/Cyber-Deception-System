@@ -1,0 +1,57 @@
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <div>
+    <div class="h5 mb-0 fw-semibold">Finance Dashboard</div>
+    <div class="text-secondary small">Budgets, invoices, and expense approvals.</div>
+  </div>
+  <span class="badge text-bg-light border">Internal • Finance</span>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <div class="fw-semibold mb-2">Invoice Queue</div>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0">
+            <thead>
+              <tr><th>Invoice</th><th>Vendor</th><th>Amount</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody class="small">
+              <tr>
+                <td>INV-2026-0142</td><td>Northwind Supplies</td><td>$9,480</td>
+                <td><span class="badge text-bg-warning">Pending</span></td>
+                <td><button class="btn btn-outline-primary btn-sm" onclick="honeypotAction('FIN_APPROVE_INV_0142')">Approve</button></td>
+              </tr>
+              <tr>
+                <td>INV-2026-0143</td><td>Contoso Services</td><td>$2,100</td>
+                <td><span class="badge text-bg-warning">Pending</span></td>
+                <td><button class="btn btn-outline-primary btn-sm" onclick="honeypotAction('FIN_APPROVE_INV_0143')">Approve</button></td>
+              </tr>
+              <tr>
+                <td>INV-2026-0133</td><td>Fabrikam Logistics</td><td>$1,250</td>
+                <td><span class="badge text-bg-success">Paid</span></td>
+                <td><button class="btn btn-outline-secondary btn-sm" disabled>View</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="small text-secondary mt-2">Actions in this workspace are monitored.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <div class="fw-semibold mb-2">Expense Policy Snapshot</div>
+        <ul class="small mb-0">
+          <li>Manager approval required for claims above $500.</li>
+          <li>Receipts must be attached for all reimbursements.</li>
+          <li>International travel requires pre-authorization.</li>
+        </ul>
+        <hr>
+        <button class="btn btn-outline-primary btn-sm w-100" onclick="honeypotAction('FIN_EXPORT_REPORT')">Export Monthly Report</button>
+      </div>
+    </div>
+  </div>
+</div>

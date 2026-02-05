@@ -1,0 +1,66 @@
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <div>
+    <div class="h5 mb-0 fw-semibold">IT Tickets</div>
+    <div class="text-secondary small">Submit and track requests for access, devices, and software.</div>
+  </div>
+  <span class="badge text-bg-light border">Internal • IT</span>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <div class="fw-semibold mb-2">Create a Ticket</div>
+        <div class="mb-2">
+          <label class="form-label small mb-1">Category</label>
+          <select class="form-select form-select-sm" id="itCat">
+            <option>Access Request</option>
+            <option>Software Install</option>
+            <option>Device Issue</option>
+            <option>Network Problem</option>
+          </select>
+        </div>
+        <div class="mb-2">
+          <label class="form-label small mb-1">Summary</label>
+          <input class="form-control form-control-sm" id="itSummary" placeholder="e.g., VPN not connecting">
+        </div>
+        <div class="mb-2">
+          <label class="form-label small mb-1">Details</label>
+          <textarea class="form-control form-control-sm" id="itDetails" rows="3" placeholder="Describe the issue..."></textarea>
+        </div>
+        <button class="btn btn-outline-primary btn-sm w-100" onclick="submitTicket()">Submit Ticket</button>
+        <div id="itMsg" class="small text-secondary mt-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <div class="fw-semibold mb-2">Recent Tickets</div>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0">
+            <thead><tr><th>ID</th><th>Summary</th><th>Status</th></tr></thead>
+            <tbody class="small">
+              <tr><td>IT-20931</td><td>Password reset request</td><td><span class="badge text-bg-success">Closed</span></td></tr>
+              <tr><td>IT-20944</td><td>Laptop battery degraded</td><td><span class="badge text-bg-warning">In progress</span></td></tr>
+              <tr><td>IT-20951</td><td>New software: PDF editor</td><td><span class="badge text-bg-warning">Pending</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function submitTicket(){
+  const cat = document.getElementById('itCat').value;
+  const summary = document.getElementById('itSummary').value || 'No summary';
+  const details = document.getElementById('itDetails').value || '';
+  honeypotAction('IT_CREATE_TICKET', {category: cat, summary: summary, details: details});
+  document.getElementById('itMsg').innerText = 'Ticket submitted for review.';
+  document.getElementById('itSummary').value = '';
+  document.getElementById('itDetails').value = '';
+}
+</script>
